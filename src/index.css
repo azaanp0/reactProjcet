@@ -1,0 +1,84 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
+All colors MUST be HSL.
+*/
+
+@layer base {
+  :root {
+    --background: 220 40% 8%;
+    --foreground: 43 96% 90%;
+
+    --card: 220 38% 12%;
+    --card-foreground: 43 96% 90%;
+
+    --popover: 220 38% 12%;
+    --popover-foreground: 43 96% 90%;
+
+    --primary: 217 91% 18%;
+    --primary-foreground: 43 96% 85%;
+
+    --secondary: 220 35% 15%;
+    --secondary-foreground: 43 96% 85%;
+
+    --muted: 220 30% 20%;
+    --muted-foreground: 43 50% 70%;
+
+    --accent: 43 96% 56%;
+    --accent-foreground: 220 40% 10%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 220 30% 20%;
+    --input: 220 30% 20%;
+    --ring: 43 96% 56%;
+
+    --radius: 0.75rem;
+    
+    /* Custom design tokens */
+    --gradient-primary: linear-gradient(135deg, hsl(217 91% 18%), hsl(220 40% 8%));
+    --gradient-accent: linear-gradient(135deg, hsl(43 96% 56%), hsl(43 80% 45%));
+    --glow-gold: 0 0 40px hsl(43 96% 56% / 0.3);
+    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .dark {
+    --background: 220 40% 8%;
+    --foreground: 43 96% 90%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-['Cairo',sans-serif];
+    direction: rtl;
+  }
+  
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+@layer utilities {
+  .glow-gold {
+    box-shadow: var(--glow-gold);
+  }
+  
+  .text-gradient {
+    background: var(--gradient-accent);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  
+  .transition-smooth {
+    transition: var(--transition-smooth);
+  }
+}
